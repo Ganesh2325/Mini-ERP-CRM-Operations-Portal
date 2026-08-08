@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-brand-50: #eef6f4;
+  --color-brand-100: #d5ebe5;
+  --color-brand-200: #abdad0;
+  --color-brand-500: #1f7a66;
+  --color-brand-600: #176353;
+  --color-brand-700: #114c40;
+  --color-brand-800: #0c372e;
+  --color-ink-900: #152028;
+  --color-ink-700: #334155;
+  --color-ink-500: #64748b;
+  --color-surface: #f5f7f8;
+  --color-panel: #ffffff;
+  --color-line: #d9e2e8;
+  --color-danger: #b42318;
+  --color-warning: #b54708;
+  --color-success: #067647;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink-900);
+  background:
+    radial-gradient(circle at top left, rgba(31, 122, 102, 0.08), transparent 28%),
+    linear-gradient(180deg, #f7faf9 0%, var(--color-surface) 40%, #eef3f5 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
