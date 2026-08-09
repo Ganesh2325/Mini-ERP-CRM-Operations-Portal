@@ -132,22 +132,24 @@ async function main() {
     { name: 'Featherlite 4-Drawer Steel Pedestal', sku: 'FRN-FTL-PDS-4DR', category: 'Furniture & Storage', unitPrice: 5800, currentStock: 20, minimumStock: 4, warehouseId: whOffice.id, createdById: warehouseUser.id },
   ];
 
-  const created = await Promise.all(
-    products.map((p) =>
-      prisma.product.create({
-        data: {
-          name: p.name,
-          sku: p.sku,
-          category: p.category,
-          unitPrice: p.unitPrice,
-          currentStock: p.currentStock,
-          minimumStock: p.minimumStock,
-          warehouseId: p.warehouseId,
-          createdById: p.createdById,
-        },
-      })
-    )
-  );
+  // Insert products sequentially to stay within Supabase session pool limits
+  const created: { id: string; name: string }[] = [];
+  for (const p of products) {
+    const product = await prisma.product.create({
+      data: {
+        name: p.name,
+        sku: p.sku,
+        category: p.category,
+        unitPrice: p.unitPrice,
+        currentStock: p.currentStock,
+        minimumStock: p.minimumStock,
+        warehouseId: p.warehouseId,
+        createdById: p.createdById,
+      },
+      select: { id: true, name: true },
+    });
+    created.push(product);
+  }
 
   console.log(`✔ ${created.length} products created across 4 warehouses`);
 
